@@ -1,7 +1,7 @@
 # WDS Forms
 
 [![npm](https://img.shields.io/npm/v/wds-forms)](https://www.npmjs.com/package/wds-forms)
-[![license](https://img.shields.io/npm/l/wds-forms)](LICENSE)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
 A free, open source (MIT) **form renderer**. It turns a form saved as JSON into a Bootstrap 5, Bootstrap 6,
 Tailwind CSS or plain HTML form with validation, conditional fields, steps and sending. About 11 KB gzipped, no
