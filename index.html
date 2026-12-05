@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WDS Forms – dev demo</title>
+  <style>
+    body { margin: 0; padding: 24px; background: #f8fafc; font: 15px/1.5 system-ui, sans-serif; color: #111827; }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .card { margin-top: 16px; padding: 28px; background: #fff; border-radius: 12px; border: 1px solid #e5e7eb; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>WDS Forms</h1>
+    <p>A form rendered from its JSON (plain theme). Build forms visually at <a href="https://webdevsnippets.com/wds-forms">webdevsnippets.com/wds-forms</a>.</p>
+    <div class="card">
+      <div id="form" data-wds-form data-theme="plain"></div>
+    </div>
+  </div>
+  <script type="module">
+    import { renderAll, getForm } from './src/index.ts';
+    import sample from './examples/sample-form.json';
+
+    const host = document.getElementById('form');
+    const json = document.createElement('script');
+    json.type = 'application/json';
+    json.textContent = JSON.stringify({ ...sample, settings: { ...sample.settings, action: '' } });
+    host.append(json);
+    renderAll();
+    window.form = getForm(host);
+    window.form.on('success', ({ values }) => console.log('submitted', values));
+  </script>
+</body>
+</html>

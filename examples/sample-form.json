@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "title": "Request a quote",
+  "description": "Tell us about your project and we will reply within one working day.",
+  "fields": [
+    { "id": "field1", "type": "page", "label": "Your details" },
+    { "id": "field2", "type": "text", "name": "full_name", "label": "Full name", "required": true, "width": 6, "autocomplete": "name" },
+    { "id": "field3", "type": "email", "name": "email", "label": "Email", "placeholder": "name@example.com", "required": true, "width": 6, "autocomplete": "email" },
+    {
+      "id": "field4",
+      "type": "radio",
+      "name": "customer_type",
+      "label": "I am a",
+      "inline": true,
+      "required": true,
+      "options": [
+        { "label": "Private person", "value": "private" },
+        { "label": "Business", "value": "business" }
+      ]
+    },
+    {
+      "id": "field5",
+      "type": "text",
+      "name": "company",
+      "label": "Company name",
+      "required": true,
+      "showIf": { "logic": "all", "rules": [{ "field": "customer_type", "op": "eq", "value": "business" }] }
+    },
+    { "id": "field6", "type": "page", "label": "Your project" },
+    {
+      "id": "field7",
+      "type": "checkboxes",
+      "name": "services",
+      "label": "Services",
+      "required": true,
+      "options": [
+        { "label": "Website design", "value": "design" },
+        { "label": "Online shop", "value": "shop" },
+        { "label": "SEO", "value": "seo" }
+      ]
+    },
+    { "id": "field8", "type": "range", "name": "budget", "label": "Budget (thousand $)", "min": 1, "max": 50, "step": 1, "value": 10 },
+    { "id": "field9", "type": "date", "name": "start", "label": "Start date", "width": 6 },
+    {
+      "id": "field10",
+      "type": "select",
+      "name": "contact_time",
+      "label": "Best time to call",
+      "placeholder": "Choose…",
+      "width": 6,
+      "options": [
+        { "label": "Morning", "value": "morning" },
+        { "label": "Afternoon", "value": "afternoon" },
+        { "label": "Evening", "value": "evening" }
+      ]
+    },
+    { "id": "field11", "type": "textarea", "name": "message", "label": "Project details", "rows": 4, "maxLength": 1000, "help": "What should the site do? Links to examples help." },
+    { "id": "field12", "type": "checkbox", "name": "terms", "label": "I agree to the privacy policy", "required": true }
+  ],
+  "settings": { "submitText": "Send request", "successMessage": "Thank you! We will reply within one working day." }
+}

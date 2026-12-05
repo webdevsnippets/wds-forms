@@ -1,0 +1,64 @@
+{
+  "name": "wds-forms",
+  "version": "1.0.0",
+  "description": "Free, open source form renderer: turns form JSON into Bootstrap 5, Bootstrap 6, Tailwind or plain HTML forms with validation, conditional fields and steps. Build the forms visually at webdevsnippets.com/wds-forms.",
+  "keywords": [
+    "form-renderer",
+    "json-form",
+    "dynamic-forms",
+    "form-validation",
+    "conditional-logic",
+    "multi-step-form",
+    "form-builder",
+    "bootstrap",
+    "bootstrap-5",
+    "bootstrap-6",
+    "tailwind",
+    "embed-form",
+    "no-dependencies"
+  ],
+  "homepage": "https://webdevsnippets.com/wds-forms",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/webdevsnippets/wds-forms.git"
+  },
+  "bugs": "https://github.com/webdevsnippets/wds-forms/issues",
+  "license": "MIT",
+  "author": "WebDevSnippets (https://webdevsnippets.com)",
+  "type": "module",
+  "main": "./dist/wds-forms.umd.cjs",
+  "module": "./dist/wds-forms.js",
+  "types": "./dist/types/index.d.ts",
+  "unpkg": "./dist/wds-forms.min.js",
+  "jsdelivr": "./dist/wds-forms.min.js",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/wds-forms.js",
+      "require": "./dist/wds-forms.umd.cjs"
+    },
+    "./style.css": "./dist/wds-forms.min.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build && vite build --mode iife && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test --project=edge --project=mobile",
+    "e2e:all": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^22.20.7",
+    "jsdom": "^26.1.0",
+    "typescript": "~5.9.3",
+    "vite": "^7.1.0",
+    "vitest": "^5.1.2"
+  }
+}
